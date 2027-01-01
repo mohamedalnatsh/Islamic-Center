@@ -1,92 +1,67 @@
-# المركز الإسلامي | Islamic Center Website
+[العربية](./README.ar.md)
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black) ![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=flat-square&logo=bootstrap&logoColor=white) ![Font Awesome](https://img.shields.io/badge/Font%20Awesome-528DD7?style=flat-square&logo=fontawesome&logoColor=white) ![Live Demo](https://img.shields.io/badge/Live%20Demo-2F855A?style=flat-square&logo=githubpages&logoColor=white)
+# المركز الإسلامي — Mosque Portal & Prayer Times (`Islamic-Center`)
 
-🌐 [العربية](README.ar.md)
+![HTML5](https://img.shields.io/badge/HTML5-Arabic%20RTL-2BB573?logo=html5&logoColor=fff)
+![CSS3](https://img.shields.io/badge/CSS3-Print%20%26%20Responsive-14532D?logo=css3&logoColor=fff)
+![Vanilla JS](https://img.shields.io/badge/JavaScript-ES%20Modules-F7DF1E?logo=javascript&logoColor=000)
+![Zero APIs](https://img.shields.io/badge/Prayer%20Times-100%25%20Offline%20Math-63B323)
 
-A static Arabic website for an Islamic center: a live prayer-time countdown, services, products, client testimonials and a contact section.
+**Live Site:** [https://mohamedalnatsh.github.io/Islamic-Center/](https://mohamedalnatsh.github.io/Islamic-Center/)
 
-**[Open the live demo](https://mohamedalnatsh.github.io/Islamic-Center/)**
+An Arabic (`RTL`) community mosque portal built with plain HTML, CSS, and vanilla JavaScript ES Modules. It is designed as a lightweight daily reference page for worshippers and neighborhood residents—providing browser-computed prayer times, a live next-prayer countdown, the Hijri date, Qibla direction, mosque programs, and a clean single-page printable timetable without relying on any external API or backend.
 
 ---
 
-## Overview
+## Prayer Times, Qibla & Daily Utilities
 
-One page, right to left, for a community Islamic center. It opens with a banner, lists the center's services and products, shows a set of client testimonials and closes with a contact block. The prayer countdown is computed in `js/js.js`: every time element carries its prayer time in a `data-time` attribute and the script finds the next one and counts down to it.
+- **Local Prayer Time Calculation (Zero APIs):** `js/prayer-times.js` computes Fajr, Sunrise, Dhuhr, Asr, Maghrib, and Isha directly in the browser from the date, coordinates, and timezone offset using solar position astronomy (Julian day, solar declination, equation of time, and hour angles) under the **Muslim World League (MWL)** convention (`Fajr 18.0°`, `Isha 17.0°`, standard Shafi'i `1x` Asr shadow).
+- **City Presets & Safe Fallback:** Includes presets for **Gaza**, **Khan Younis**, **Rafah**, **Jerusalem**, and **Ramallah** (saved locally in `localStorage`), plus an optional **Locate Me (`تحديد موقعي`)** button that falls back gracefully to **Gaza** if browser location is refused or unavailable.
+- **Reference Aid Notice:** Calculated prayer times are provided as an everyday convenience aid rather than an official religious authority—**the mosque's own announced Adhan and Iqama times always take precedence.**
+- **Active Row & Live Countdown:** Highlights the current active prayer window and marks the upcoming prayer (`التالية`), running a 1-second `HH:MM:SS` countdown (including tomorrow's Fajr after Isha).
+- **Qibla Panel:** `js/qibla.js` computes the great-circle bearing and distance in kilometers to the Kaaba (`21.4225, 39.8262`), renders an SVG compass rose, and optionally binds to the device orientation sensor when available—degrading cleanly to the calculated North-up bearing on laptops or unsupported devices.
+- **Hijri Date:** Formats the Islamic Umm al-Qura calendar date in Arabic alongside the Gregorian date using the browser's built-in `Intl.DateTimeFormat` API.
 
-## Features
+---
 
-- **Prayer-time countdown**, `findNextPrayer()`, `tick()` and `formatCountdown()` in `js/js.js` read each `.time` element's `data-time="HH:MM"` and count down to the next prayer, then move on to the following one.
-- **Sections**, hero banner, services (خدماتنا), products (منتجاتنا), client testimonials (عملاؤنا) and contact (تواصل معنا).
-- **Arabic RTL layout** built on Bootstrap with Font Awesome icons and self-hosted webfonts.
-- **Image-led design**, the artwork under `Images/` carries the visual identity of the center.
+## Running It Locally
 
-## Tech Stack
-
-| Area | Stack |
-| :--- | :--- |
-| Markup | HTML5 |
-| Styling | CSS3, Bootstrap |
-| Logic | Vanilla JavaScript (`js/js.js`) |
-| Icons and fonts | Font Awesome, local webfonts |
-| Hosting | GitHub Pages |
-
-## Getting Started
-
-No build step and no dependencies. Clone the repository:
+Because the site uses native ES Modules (`<script type="module">`), opening `index.html` directly via `file://` is blocked by browser CORS rules. Serve the folder over HTTP:
 
 ```bash
-git clone https://github.com/mohamedalnatsh/Islamic-Center.git
-cd Islamic-Center
+python3 -m http.server 8000
 ```
 
-Open `index.html` directly in a browser, or serve the folder locally:
+Then open [http://localhost:8000/](http://localhost:8000/) in your browser.
 
-```bash
-python -m http.server 8000
-```
-
-Then visit <http://localhost:8000>.
-
-## Pre-publish checklist
-
-- [ ] `index.html` sits in the repository root.
-- [ ] `js/js.js` exists and the `<script>` path in `index.html` points at it.
-- [ ] Every `<div class="time">` carries `data-time="HH:MM"` in 24-hour format (`04:19`, `16:18`).
-- [ ] Every file name in `Images/` matches the markup exactly, capital letters included.
-- [ ] `css/style.css` and `css/all.min.css` load with no 404 in the console.
-- [ ] `webfonts/` is committed if the stylesheet references it.
-
-## Troubleshooting
-
-**Images or CSS return 404.** GitHub Pages is case-sensitive: `Images/01.png` and `images/01.png` are two different paths.
-
-**The countdown does not move.** Open the console. The usual cause is a `.time` element without `data-time`, or a value that is not in `HH:MM`.
-
-**A section renders in the wrong place.** Look for a mismatched closing tag; one stray `</div>` shifts everything below it.
+---
 
 ## Project Structure
 
 ```text
-Islamic-Center/
-├── index.html      # banner, services, products, testimonials, contact
+.
+├── index.html              # Arabic RTL layout covering الرئيسية, هدفنا, خدماتنا, التبرعات, منتجاتنا, and التواصل
 ├── css/
-│   ├── style.css
-│   └── all.min.css # icon font
-├── js/
-│   └── js.js       # prayer-time countdown and page behaviour
-├── Images/         # artwork and photos
-└── webfonts/
+│   ├── style.css           # Mosque green-and-white palette, mobile nav drawer, active/next prayer styles, and A4 print rules
+│   └── all.min.css         # Font Awesome icon stylesheet
+├── Images/                 # Mosque logo, banner illustration, and section background assets
+├── favicon.svg             # Vector browser tab icon
+├── apple-touch-icon.png    # iOS / iPadOS home-screen icon
+├── icon-32.png             # 32x32 app icon
+├── icon-64.png             # 64x64 app icon
+├── icon-128.png            # 128x128 app icon
+├── icon-512.png            # 512x512 high-resolution app icon
+└── js/
+    ├── prayer-times.js     # Self-contained MWL solar prayer calculator and next-prayer countdown logic
+    ├── qibla.js            # Great-circle Qibla bearing, distance to Makkah, and SVG compass rose controller
+    ├── content.js          # Respectful Gaza community mosque copy, city presets, services, and placeholder charity channels
+    └── app.js              # Wires timetable rendering, countdown, Hijri date, mobile nav, contact form, and dynamic footer year
 ```
 
-## Author
+---
 
-**Mohamed Abdalnabi (AL-Natsha)**, front-end and software developer.
+## What Changed From the Old Version
 
-- GitHub: [@mohamedalnatsh](https://github.com/mohamedalnatsh)
-- Portfolio: [mohamedalnatsh.github.io/portfolio](https://mohamedalnatsh.github.io/portfolio/)
-- Email: [mohamed.alnatsh@gmail.com](mailto:mohamed.alnatsh@gmail.com)
-
-## License
-
-No license file is included in this repository. Ask the author before reusing the code.
+- **Replaced the Static Mockup:** Removed all *lorem ipsum* service and fake testimonial cards, the made-up product price tag, hardcoded `data-time="HH:MM"` prayer times, inline `onclick=""` attributes, and the hardcoded `2022` footer year.
+- **Deleted `js/js.js`:** The old 3 KB time-formatting script was removed and replaced by modular ES Modules (`prayer-times.js`, `qibla.js`, `content.js`, and `app.js`).
+- **Safe Demo Boundaries:** Charity references in the Donations section are clearly marked demo placeholders (`DEMO-...`) so visitors never send money to placeholder accounts, and the Contact form saves submissions locally in `localStorage` without network requests.
