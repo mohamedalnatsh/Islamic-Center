@@ -1,89 +1,92 @@
-# "Islamec Center" Website
+# المركز الإسلامي | Islamic Center Website
+
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black) ![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=flat-square&logo=bootstrap&logoColor=white) ![Font Awesome](https://img.shields.io/badge/Font%20Awesome-528DD7?style=flat-square&logo=fontawesome&logoColor=white) ![Live Demo](https://img.shields.io/badge/Live%20Demo-2F855A?style=flat-square&logo=githubpages&logoColor=white)
+
+🌐 [العربية](README.ar.md)
+
+A static Arabic website for an Islamic center: a live prayer-time countdown, services, products, client testimonials and a contact section.
+
+**[Open the live demo](https://mohamedalnatsh.github.io/Islamic-Center/)**
+
 ---
 
-## Project Overview
-- **Name:** Islamec Center
-- **Type:** Static website (HTML / CSS / JS)
-- **Important files:** `index.html` at the repository root; assets in `css/`, `js/`, `Images/`, `webfonts/`.
+## Overview
 
-## What I fixed / prepared
-- Added `data-time="HH:MM"` attributes to the time elements (`<div class="time">`) so `js/js.js` can read the schedule.
-- Fixed the script path in `index.html` to load `js/js.js`.
-- Fixed a mismatched closing `</div>` in the "Contact" section that caused an HTML syntax error.
+One page, right to left, for a community Islamic center. It opens with a banner, lists the center's services and products, shows a set of client testimonials and closes with a contact block. The prayer countdown is computed in `js/js.js`: every time element carries its prayer time in a `data-time` attribute and the script finds the next one and counts down to it.
 
-## Folder structure (summary)
-- `index.html` — main page (must remain in repository root)
-- `css/` — stylesheets (`all.min.css`, `style.css`)
-- `js/` — JavaScript files (`js.js`)
-- `Images/` — site images
-- `webfonts/` — web fonts (if used)
+## Features
+
+- **Prayer-time countdown**, `findNextPrayer()`, `tick()` and `formatCountdown()` in `js/js.js` read each `.time` element's `data-time="HH:MM"` and count down to the next prayer, then move on to the following one.
+- **Sections**, hero banner, services (خدماتنا), products (منتجاتنا), client testimonials (عملاؤنا) and contact (تواصل معنا).
+- **Arabic RTL layout** built on Bootstrap with Font Awesome icons and self-hosted webfonts.
+- **Image-led design**, the artwork under `Images/` carries the visual identity of the center.
+
+## Tech Stack
+
+| Area | Stack |
+| :--- | :--- |
+| Markup | HTML5 |
+| Styling | CSS3, Bootstrap |
+| Logic | Vanilla JavaScript (`js/js.js`) |
+| Icons and fonts | Font Awesome, local webfonts |
+| Hosting | GitHub Pages |
+
+## Getting Started
+
+No build step and no dependencies. Clone the repository:
+
+```bash
+git clone https://github.com/mohamedalnatsh/Islamic-Center.git
+cd Islamic-Center
+```
+
+Open `index.html` directly in a browser, or serve the folder locally:
+
+```bash
+python -m http.server 8000
+```
+
+Then visit <http://localhost:8000>.
 
 ## Pre-publish checklist
-- Make sure `index.html` is in the repository root.
-- Confirm file paths are correct (case-sensitive on GitHub):
-  - Script: `<script src="js/js.js"></script>`
-  - CSS: `css/style.css` and `css/all.min.css`
-  - Images: files under `Images/` with the exact names used in the HTML
-- Ensure every `<div class="time">` includes a `data-time="HH:MM"` attribute using 24-hour format (e.g. `04:19`, `16:18`).
 
-## Quick local test (PowerShell on Windows)
-1. Open PowerShell in the project folder (`e:\مشاريع\css&html\Islamec Center`).
-2. Start a simple local server with Python 3:
-
-```powershell
-python -m http.server 5500
-```
-
-3. Open your browser at `http://localhost:5500` and check:
-- The page renders correctly
-- The countdown (remaining time) shows for the next prayer inside `.time` elements
-- Open DevTools Console — no JS errors or 404s (missing files)
-
-Alternative if Python is not available:
-- If you have Node.js installed: `npx http-server -p 5500`
-- Or use the Live Server extension in VS Code.
-
-## Deploy to GitHub Pages
-1. Create a new repository on GitHub and push your project files. Example commands:
-
-```powershell
-git init
-git add .
-git commit -m "Initial site upload"
-git branch -M main
-git remote add origin https://github.com/<username>/<repo>.git
-git push -u origin main
-```
-
-2. On GitHub: go to Settings → Pages, select branch `main` and folder `/ (root)`, then Save/Publish.
-3. After a few minutes your site will be available at `https://<username>.github.io/<repo>/` (or at the root if the repo is `username.github.io`).
-
-## Pre-publish checklist (short)
-- [ ] `index.html` in root
-- [ ] `js/js.js` exists and script path is correct
-- [ ] All images exist in `Images/` and names match (case-sensitive)
-- [ ] `data-time` present for all `.time` elements
-- [ ] No Console errors when testing locally
-- [ ] `webfonts/` included if fonts are used
+- [ ] `index.html` sits in the repository root.
+- [ ] `js/js.js` exists and the `<script>` path in `index.html` points at it.
+- [ ] Every `<div class="time">` carries `data-time="HH:MM"` in 24-hour format (`04:19`, `16:18`).
+- [ ] Every file name in `Images/` matches the markup exactly, capital letters included.
+- [ ] `css/style.css` and `css/all.min.css` load with no 404 in the console.
+- [ ] `webfonts/` is committed if the stylesheet references it.
 
 ## Troubleshooting
-- 404 for images/CSS/JS: check file name, path and case sensitivity.
-- Countdown not working: open DevTools Console for errors; ensure `.time` elements have `data-time` in `HH:MM` format.
-- HTML errors: use an HTML validator or check for mismatched/missing closing tags.
 
-## Notes
-- GitHub Pages is case-sensitive for file paths.
-- To use a custom domain, add a `CNAME` file to the repository root.
+**Images or CSS return 404.** GitHub Pages is case-sensitive: `Images/01.png` and `images/01.png` are two different paths.
 
-## License & Author
-- Author: MOHAMMED AL-NATSHA
-- Copyright: all rights reserved (add a license like `MIT` if you want to open-source)
+**The countdown does not move.** Open the console. The usual cause is a `.time` element without `data-time`, or a value that is not in `HH:MM`.
 
----
+**A section renders in the wrong place.** Look for a mismatched closing tag; one stray `</div>` shifts everything below it.
 
-If you want I can also:
-- Add a `.gitignore` file to exclude IDE files and dependencies.
-- Run a local server and report Console errors.
-- Help create the GitHub repository and push the site (I will need your GitHub username and repo name or permission to create it).
+## Project Structure
 
-Choose one: "run local test", "add .gitignore", or "push to GitHub" and I'll proceed.
+```text
+Islamic-Center/
+├── index.html      # banner, services, products, testimonials, contact
+├── css/
+│   ├── style.css
+│   └── all.min.css # icon font
+├── js/
+│   └── js.js       # prayer-time countdown and page behaviour
+├── Images/         # artwork and photos
+└── webfonts/
+```
+
+## Author
+
+**Mohamed Abdalnabi (AL-Natsha)**, front-end and software developer.
+
+- GitHub: [@mohamedalnatsh](https://github.com/mohamedalnatsh)
+- Portfolio: [mohamedalnatsh.github.io/portfolio](https://mohamedalnatsh.github.io/portfolio/)
+- Email: [mohamed.alnatsh@gmail.com](mailto:mohamed.alnatsh@gmail.com)
+
+## License
+
+No license file is included in this repository. Ask the author before reusing the code.
